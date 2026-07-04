@@ -50,7 +50,9 @@ Exits `0` on success, non-zero only on an unhandled failure — a single
 article's fetch/convert/upload error is logged and skipped without failing
 the run (it's retried automatically on the next sync).
 
-## Daily job deployment
+## Daily job deployment (plan)
+
+**Note**: `The following section is only the plan of daily job deployment. No deployment has been done.`
 
 Deployed on Render as a **Background Worker**, not a Cron Job — Render Cron
 Jobs cannot attach persistent disks, and this job needs `data/state.json` to
