@@ -50,31 +50,13 @@ Exits `0` on success, non-zero only on an unhandled failure — a single
 article's fetch/convert/upload error is logged and skipped without failing
 the run (it's retried automatically on the next sync).
 
-## Daily job deployment
+## Daily job deployment (unimplemented)
 
-Deployed on Render as a **Background Worker**, not a Cron Job — Render Cron
-Jobs cannot attach persistent disks, and this job needs `data/state.json` to
-persist across runs (otherwise every run would restart from the image's
-build-time snapshot instead of the previous day's real state).
-
-Setup:
-1. New Background Worker, connect this repo, environment: Docker.
-2. Attach a disk mounted at `/app/data` (1 GB is plenty).
-3. Override the start command to loop daily:
-   `sh -c "while true; do python main.py; sleep 86400; done"`
-4. Set `OPENAI_API_KEY` / `VECTOR_STORE_NAME` as environment variables in the
-   Render dashboard (not baked into the image).
-
-A fresh disk mounts empty, which would otherwise shadow the 50 already-
-tracked articles baked into the image. `entrypoint.sh` seeds `/app/data`
-from `/app/data_seed/` (a second copy baked in at build time) only if
-`tracked_ids.json` isn't already present — verified locally by mounting an
-empty directory in place of `/app/data` and confirming it seeds once, then
-correctly uses the persisted state on a second independent run. This doesn't
-affect local `docker run` at all — plain `docker run --env-file .env
-<image>` still runs once and exits 0, exactly as graded.
-
-Job logs: ``
+Not deployed to a live scheduler for this take-home. `main.py` /
+the Docker image are built to run as a daily job: whatever host runs it just
+needs to invoke `docker run --env-file .env <image>` once a day and persist
+`data/` between runs (so `state.json` reflects the previous day's sync
+instead of resetting each time).
 
 ## Sanity check
 

@@ -9,8 +9,8 @@ from dotenv import load_dotenv
 REPO_ROOT = Path(__file__).resolve().parent
 load_dotenv(REPO_ROOT / ".env")
 
-from scraper import state, to_markdown, zendesk_client  # noqa: E402
-from vectorstore import uploader  # noqa: E402
+from scraper import state, to_markdown, zendesk_client
+from vectorstore import uploader
 
 logging.basicConfig(
     level=logging.INFO,
