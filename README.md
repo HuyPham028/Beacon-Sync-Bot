@@ -63,7 +63,7 @@ instead of resetting each time).
 Assistant correctly answers "How do I add a YouTube video?", citing the real
 source article:
 
-
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e1ba7ba0-b570-48d0-b69b-679e8031a226" />
 
 ## Notes
 
